@@ -8,6 +8,36 @@
   <link rel="canonical" href="https://luisarodrigueza.com/StarDeck/" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/projects/project-page.css" />
+  <style>
+    .sample-card h3,
+    .sample-content {
+      padding: var(--s-12) var(--s-16);
+    }
+
+    .sample-card h3 {
+      font-size: var(--t-15);
+      font-weight: 500;
+    }
+
+    .sample-card .sample-prompt {
+      aspect-ratio: 816 / 620;
+      object-fit: cover;
+    }
+
+    .sample-card summary { cursor: pointer; }
+    .sample-card summary::-webkit-details-marker { display: none; }
+    .sample-card summary:focus-visible { outline-offset: 3px; }
+    .sample-card details[open] .sample-show,
+    .sample-card details:not([open]) .sample-hide { display: none; }
+
+    .sample-answer { margin-top: var(--s-16); }
+    .sample-answer p { font-size: var(--t-13); }
+    .sample-answer figure { margin: var(--s-12) 0 0; }
+    .sample-answer .sample-credit {
+      margin-top: var(--s-8);
+      color: var(--text-muted);
+    }
+  </style>
   <script src="/theme.js" defer></script>
   <script src="/language.js" defer></script>
 </head>
@@ -41,6 +71,46 @@
           <a class="project-link project-link-primary" href="StarDeck.apkg" download>Download StarDeck for Anki (53 MB)</a>
         </div>
       </div>
+
+      <section class="project-section" aria-labelledby="sample-cards-heading">
+        <h2 id="sample-cards-heading">Try two cards</h2>
+        <div class="project-gallery">
+          <article class="project-media sample-card" aria-labelledby="constellation-card-heading">
+            <h3 id="constellation-card-heading">Which constellation is this?</h3>
+            <img class="sample-prompt" src="samples/constellation.png" width="816" height="620"
+                 alt="An unmarked star field with three bright stars in a short diagonal row near the center." />
+            <details class="sample-content">
+              <summary class="project-link"><span class="sample-show">Reveal answer</span><span class="sample-hide">Hide answer</span></summary>
+              <div class="sample-answer">
+                <strong>Orion</strong>
+                <p>Find the three stars of Orion’s Belt, then look for Betelgeuse and Rigel at opposite corners of the figure.</p>
+                <figure>
+                  <img src="samples/constellation-answer.png" width="816" height="620" loading="lazy"
+                       alt="Orion’s outline traced over the same field, with three stars forming the Belt across the middle." />
+                </figure>
+              </div>
+            </details>
+          </article>
+
+          <article class="project-media sample-card" aria-labelledby="messier-card-heading">
+            <h3 id="messier-card-heading">Which Messier object is this?</h3>
+            <img class="sample-prompt" src="samples/messier.jpg" width="1280" height="1280"
+                 alt="A telescope photograph of luminous pink and orange gas around a bright cluster of stars." />
+            <details class="sample-content">
+              <summary class="project-link"><span class="sample-show">Reveal answer</span><span class="sample-hide">Hide answer</span></summary>
+              <div class="sample-answer">
+                <strong>M42 · Orion Nebula</strong>
+                <p>This emission nebula is a star-forming region in Orion’s Sword. On the chart, look just south of the Belt.</p>
+                <figure>
+                  <img src="samples/messier-answer.png" width="837" height="877" loading="lazy"
+                       alt="Finder chart with M42 marked below the three stars of Orion’s Belt." />
+                </figure>
+                <p class="sample-credit">Hubble photo (cropped) by <a class="project-text-link" href="https://esahubble.org/images/heic0601a/">NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team</a> · <a class="project-text-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
 
       <section class="project-section article-body">
         <h2>Start with Orion</h2>

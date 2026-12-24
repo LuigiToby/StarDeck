@@ -3,7 +3,7 @@ name: Deploy StarDeck to GitHub Pages
 on:
   push:
     paths:
-      - docs/index.html
+      - 'docs/**'
       - StarDeck.apkg
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -24,7 +24,8 @@ jobs:
       - name: Stage the site
         run: |
           mkdir -p site
-          cp docs/index.html StarDeck.apkg site/
+          cp -R docs/. site/
+          cp StarDeck.apkg site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
