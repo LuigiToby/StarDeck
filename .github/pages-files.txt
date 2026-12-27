@@ -1,6 +1,5 @@
 index.html
 credits.html
-stardeck.css
 share-preview.jpg
 samples/andromeda-answer.png
 samples/andromeda.jpg

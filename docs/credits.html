@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Source attributions and reuse terms for StarDeck charts, catalogs and Messier photos.">
   <title>Credits and licenses | StarDeck</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/projects/project-page.css">
+  <script src="/theme.js" defer></script>
+  <script src="/language.js" defer></script>
   <style>
-    :root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif; }
-    body { max-width: 70rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
-    h1, h2 { line-height: 1.2; }
-    h2 { margin-top: 2rem; }
     dt { font-weight: 650; margin-top: 1rem; }
     dd { margin: .25rem 0 0; }
     .table-wrap { overflow-x: auto; }
@@ -20,14 +20,28 @@
   </style>
 </head>
 <body>
-  <nav aria-label="StarDeck"><a href="index.html">← StarDeck</a></nav>
-  <main>
-    <h1>Credits and licenses</h1>
+<div class="site">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-name">main</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="/projects/" class="nav-link">projects</a>
+        <a href="/bookshelf/" class="nav-link active">bookshelf</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
+      </div>
+    </div>
+  </header>
+  <main class="page-content project-page">
+    <a href="index.html" class="page-back">← StarDeck</a>
+    <header class="article-header project-heading"><h1 class="page-title">Credits and licenses</h1></header>
+    <hr class="rule">
     <p>StarDeck 1.2.1 by Luis Alejandro Rodríguez Arenas. Use this page to find the sources,
       attribution and reuse terms for the charts, catalog data and telescope images.</p>
     <p><a href="#charts">Charts and catalogs</a> · <a href="#photos">Messier photo credits</a></p>
 
-    <section id="charts" aria-labelledby="charts-heading">
+    <section class="project-section article-body" id="charts" aria-labelledby="charts-heading">
       <h2 id="charts-heading">Charts and catalogs</h2>
       <dl>
         <dt>Constellation names and boundaries</dt>
@@ -60,7 +74,7 @@
         <a href="https://creativecommons.org/reusing-cc-licensed-content/">Creative Commons attribution guidance</a></p>
     </section>
 
-    <section id="photos" aria-labelledby="photos-heading">
+    <section class="project-section article-body" id="photos" aria-labelledby="photos-heading">
       <h2 id="photos-heading">Messier photo credits</h2>
       <p>109 photographs appear in 110 photo cards. M84 and M86 share an image,
         with a different on-card marker for each galaxy.</p>
@@ -189,5 +203,9 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><span class="footer-text">Luis Alejandro Rodríguez Arenas</span></div>
+  </footer>
+</div>
 </body>
 </html>
