@@ -15,8 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>StarDeck — Luis Alejandro Rodríguez Arenas</title>
   <link rel="canonical" href="https://luisarodrigueza.com/StarDeck/" />
-  <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/projects/project-page.css" />
+  <link rel="stylesheet" href="stardeck.css" />
   <style>
     .sample-card h3,
     .sample-content {
@@ -30,7 +29,7 @@
 
     .sample-card .sample-prompt {
       aspect-ratio: 816 / 620;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .sample-card summary { cursor: pointer; }
@@ -42,32 +41,30 @@
     .sample-answer { margin-top: var(--s-16); }
     .sample-answer p { font-size: var(--t-13); }
     .sample-answer figure { margin: var(--s-12) 0 0; }
-    .sample-answer .sample-credit {
-      margin-top: var(--s-8);
-      color: var(--text-muted);
+    .orion-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: 1rem;
     }
+
+    .orion-comparison figure { margin: 0; }
+    .orion-comparison img { display: block; width: 100%; height: auto; }
+    .orion-comparison figcaption { margin-top: .5rem; }
   </style>
-  <script src="/theme.js" defer></script>
-  <script src="/language.js" defer></script>
 </head>
 <body>
 <div class="site">
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="header-name">main</a>
+      <a href="index.html" class="header-name">StarDeck</a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="/projects/" class="nav-link">projects</a>
-        <a href="/bookshelf/" class="nav-link active">bookshelf</a>
+        <a href="#orion-preview" class="nav-link">Start with Orion</a>
+        <a href="credits.html" class="nav-link">Credits</a>
       </nav>
-      <div class="header-controls">
-        <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
-      </div>
     </div>
   </header>
 
   <main class="page-content project-page">
-    <a href="/bookshelf/" class="page-back">← Bookshelf</a>
-
     <article>
       <header class="article-header project-heading">
         <h1 class="page-title">StarDeck</h1>
@@ -75,11 +72,12 @@
       <hr class="rule" />
 
       <div class="project-lead">
-        <p class="page-desc">An Anki deck for learning to recognize constellations, find bright stars, and locate deep-sky objects. Version 1.2.0 has 1,363 cards covering all 88 IAU constellations, 150 bright stars, and all 110 Messier objects.</p>
+        <p class="page-desc">An Anki deck for learning to recognize constellations, find bright stars, and locate deep-sky objects. Version 1.2.1 has 1,363 cards covering all 88 IAU constellations, 150 bright stars, and all 110 Messier objects.</p>
         <div class="project-actions">
           <a class="project-link project-link-primary" href="StarDeck.apkg" download>Download StarDeck for Anki (53 MB)</a>
           <a class="project-link" href="https://github.com/LuigiToby/StarDeck">GitHub <span aria-hidden="true">↗</span></a>
           <a class="project-link" href="https://github.com/LuigiToby/StarDeck#contributing">Contribution guide <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="credits.html">Credits and licenses</a>
         </div>
       </div>
 
@@ -88,7 +86,7 @@
         <div class="project-gallery">
           <article class="project-media sample-card" aria-labelledby="constellation-card-heading">
             <h3 id="constellation-card-heading">Which constellation is this?</h3>
-            <img class="sample-prompt" src="samples/constellation.png" width="816" height="620"
+            <img class="sample-prompt" src="samples/orion-without-lines.png" width="816" height="620"
                  alt="An unmarked star field with three bright stars in a short diagonal row near the center." />
             <details class="sample-content">
               <summary class="project-link"><span class="sample-show">Reveal answer</span><span class="sample-hide">Hide answer</span></summary>
@@ -107,6 +105,7 @@
             <h3 id="messier-card-heading">Which Messier object is this?</h3>
             <img class="sample-prompt" src="samples/messier.jpg" width="1280" height="1280"
                  alt="A telescope photograph of luminous pink and orange gas around a bright cluster of stars." />
+            <p class="sample-credit" data-photo-credit="m42"><a href="https://esahubble.org/images/heic0601a/">NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
             <details class="sample-content">
               <summary class="project-link"><span class="sample-show">Reveal answer</span><span class="sample-hide">Hide answer</span></summary>
               <div class="sample-answer">
@@ -116,7 +115,6 @@
                   <img src="samples/messier-answer.png" width="837" height="877" loading="lazy"
                        alt="Finder chart with M42 marked below the three stars of Orion’s Belt." />
                 </figure>
-                <p class="sample-credit">Hubble photo (cropped) by <a class="project-text-link" href="https://esahubble.org/images/heic0601a/">NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team</a> · <a class="project-text-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
               </div>
             </details>
           </article>
@@ -125,6 +123,7 @@
             <h3 id="galaxy-card-heading">Which Messier object is this?</h3>
             <img class="sample-prompt" src="samples/andromeda.jpg" width="1280" height="853" loading="lazy"
                  alt="A bright central bulge and a long tilted disk with dark dust lanes." />
+            <p class="sample-credit" data-photo-credit="m31"><a href="https://commons.wikimedia.org/wiki/File:M31_09-01-2011.jpg">Torben Hansen</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
             <details class="sample-content">
               <summary class="project-link"><span class="sample-show">Reveal answer</span><span class="sample-hide">Hide answer</span></summary>
               <div class="sample-answer">
@@ -134,7 +133,6 @@
                   <img src="samples/andromeda-answer.png" width="900" height="740" loading="lazy"
                        alt="Finder chart marking M31 just beside the traced constellation of Andromeda." />
                 </figure>
-                <p class="sample-credit">Photo (cropped) by <a class="project-text-link" href="https://commons.wikimedia.org/wiki/File:M31_09-01-2011.jpg">Torben Hansen</a> · <a class="project-text-link" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
               </div>
             </details>
           </article>
@@ -143,6 +141,7 @@
             <h3 id="cluster-card-heading">Which Messier object is this?</h3>
             <img class="sample-prompt" src="samples/pleiades.jpg" width="1280" height="934" loading="lazy"
                  alt="A loose group of bright blue stars surrounded by faint wisps of blue light." />
+            <p class="sample-credit" data-photo-credit="m45"><a href="https://commons.wikimedia.org/wiki/File:M45_Pleiades_(noao-m45).jpg">NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), Richard Cool (University of Arizona) and WIYN</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
             <details class="sample-content">
               <summary class="project-link"><span class="sample-show">Reveal answer</span><span class="sample-hide">Hide answer</span></summary>
               <div class="sample-answer">
@@ -152,7 +151,6 @@
                   <img src="samples/pleiades-answer.png" width="900" height="740" loading="lazy"
                        alt="Finder chart marking the Pleiades above the traced stars of Taurus." />
                 </figure>
-                <p class="sample-credit">Photo (cropped) by <a class="project-text-link" href="https://commons.wikimedia.org/wiki/File:M45_Pleiades_(noao-m45).jpg">NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), Richard Cool (University of Arizona) and WIYN</a> · <a class="project-text-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
               </div>
             </details>
           </article>
@@ -162,6 +160,19 @@
       <section class="project-section article-body">
         <h2>Start with Orion</h2>
         <p>In Anki Desktop, choose <strong>File → Import</strong> and select <code>StarDeck.apkg</code>. Open <strong lang="es">01 · Constelaciones</strong> and start with Orion and its neighbors. Trace the three Belt stars, then try to spot the same pattern when the figure lines disappear. Once you recognize Orion’s field, use it to find the Orion Nebula (M42).</p>
+        <div class="orion-comparison" id="orion-preview">
+          <figure>
+            <img src="samples/orion-with-lines.png" width="816" height="620" loading="lazy"
+                 alt="Orion’s figure traced over the stars, with its three Belt stars in a short diagonal row." />
+            <figcaption>Orion with figure lines</figcaption>
+          </figure>
+          <figure>
+            <img src="samples/orion-without-lines.png" width="816" height="620" loading="lazy"
+                 alt="The same Orion star field with the figure lines removed." />
+            <figcaption>The same field without lines</figcaption>
+          </figure>
+        </div>
+        <p><a href="credits.html#charts">Source credits for these charts</a></p>
       </section>
 
       <section class="project-section article-body">
@@ -177,7 +188,7 @@
       <section class="project-section article-body">
         <h2>Charts and sources</h2>
         <p>Constellation charts use <a href="https://vizier.cfa.harvard.edu/ftp/cats/VI/49/">Delporte boundaries</a> and <a href="https://github.com/Stellarium/stellarium/blob/master/skycultures/modern_st/description.md">Stellarium’s Sky &amp; Telescope figures</a> (CC BY-SA 2.0). Star positions come from <a href="https://github.com/astronexus/HYG-Database">HYG</a> (CC BY-SA 4.0), and magnitudes and Bayer identifiers come from the <a href="https://vizier.cfa.harvard.edu/ftp/cats/V/50/">Yale Bright Star Catalogue</a>. Messier positions come from <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a> (CC BY-SA 4.0).</p>
-        <p>Most telescope images come from the public-domain <a href="https://www.ipac.caltech.edu/2mass/gallery/messiercat.html">2MASS Messier Atlas</a>. Each photo card credits its image and identifies its reuse terms.</p>
+        <p>Most telescope images come from the public-domain <a href="https://www.ipac.caltech.edu/2mass/gallery/messiercat.html">2MASS Messier Atlas</a>. The <a href="credits.html#photos">photo credits</a> list the source and reuse terms for each image.</p>
       </section>
     </article>
   </main>

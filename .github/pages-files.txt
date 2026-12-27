@@ -1,0 +1,13 @@
+index.html
+credits.html
+stardeck.css
+share-preview.jpg
+samples/andromeda-answer.png
+samples/andromeda.jpg
+samples/constellation-answer.png
+samples/messier-answer.png
+samples/messier.jpg
+samples/orion-with-lines.png
+samples/orion-without-lines.png
+samples/pleiades-answer.png
+samples/pleiades.jpg

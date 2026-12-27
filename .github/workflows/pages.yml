@@ -1,11 +1,6 @@
 name: Deploy StarDeck to GitHub Pages
 
 on:
-  push:
-    paths:
-      - 'docs/**'
-      - StarDeck.apkg
-      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
@@ -24,7 +19,9 @@ jobs:
       - name: Stage the site
         run: |
           mkdir -p site
-          cp -R docs/. site/
+          while IFS= read -r path; do
+            install -D -m 644 "docs/${path}" "site/${path}"
+          done < .github/pages-files.txt
           cp StarDeck.apkg site/
       - uses: actions/upload-pages-artifact@v3
         with:
